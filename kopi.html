@@ -1,0 +1,750 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kopi Senja — A Better Day Starts Here</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --brown: #40291f;
+  --dark: #241a16;
+  --cream: #f8f4ed;
+  --orange: #c77b45;
+  --muted: #82776f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+/* NAVBAR */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(248,244,237,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e9dfd4;
+}
+
+nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--brown);
+}
+
+.logo span { color: var(--orange); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover { color: var(--orange); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 25px;
+  border-radius: 6px;
+  background: var(--brown);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  transition: .3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--orange);
+  transform: translateY(-2px);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  padding: 75px 0 90px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.eyebrow {
+  color: var(--orange);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 5.5vw, 70px);
+  line-height: 1.1;
+  color: var(--brown);
+  margin-bottom: 24px;
+}
+
+.hero h1 span { color: var(--orange); }
+
+.hero-desc {
+  max-width: 470px;
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.text-link {
+  font-size: 14px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--brown);
+  padding-bottom: 4px;
+}
+
+.hero-image {
+  height: 510px;
+  border-radius: 180px 180px 12px 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-tag {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  background: var(--cream);
+  padding: 16px 22px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* TRUST */
+.trust {
+  background: var(--brown);
+  color: white;
+  padding: 30px 0;
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  gap: 20px;
+}
+
+.trust-item strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  margin-bottom: 5px;
+}
+
+.trust-item span {
+  font-size: 12px;
+  color: #d5c2b4;
+}
+
+/* SECTION */
+section.content-section {
+  padding: 100px 0;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 50px;
+}
+
+.section-heading h2 {
+  color: var(--brown);
+  font-size: clamp(32px, 4vw, 46px);
+  margin-bottom: 15px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* MENU */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.menu-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.menu-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px #40291f15;
+}
+
+.menu-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.menu-info { padding: 23px; }
+
+.menu-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--brown);
+  margin-bottom: 9px;
+}
+
+.menu-info p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 45px;
+}
+
+.menu-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.price {
+  color: var(--orange);
+  font-weight: 800;
+  font-size: 17px;
+}
+
+/* PROMO */
+.promo {
+  background: #eadbca;
+  padding: 75px 0;
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.promo h2 {
+  font-size: 43px;
+  line-height: 1.2;
+  color: var(--brown);
+  margin-bottom: 20px;
+}
+
+.promo p {
+  color: #74645a;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.promo img {
+  width: 100%;
+  height: 370px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* EXPERIENCE */
+.experience-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.experience-grid img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.experience-grid h2 {
+  font-size: 43px;
+  color: var(--brown);
+  margin-bottom: 20px;
+}
+
+.experience-grid p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.feature {
+  display: flex;
+  gap: 15px;
+  margin: 22px 0;
+}
+
+.feature-icon {
+  width: 45px;
+  height: 45px;
+  background: #eddfd0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.feature h4 { color: var(--brown); margin-bottom: 5px; }
+.feature p { margin: 0; }
+
+/* TESTIMONIAL */
+.testimonial {
+  background: #f0e8dd;
+}
+
+.quote {
+  max-width: 720px;
+  text-align: center;
+  margin: auto;
+}
+
+.quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.5;
+  color: var(--brown);
+  margin-bottom: 25px;
+}
+
+.quote-author {
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.quote-author span {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 6px;
+}
+
+/* CTA */
+.final-cta {
+  background: var(--brown);
+  color: white;
+  text-align: center;
+  padding: 85px 20px;
+}
+
+.final-cta h2 {
+  font-size: clamp(32px, 5vw, 48px);
+  margin-bottom: 18px;
+}
+
+.final-cta p {
+  color: #d6c5b9;
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+.final-cta .btn {
+  background: var(--orange);
+}
+
+.final-cta .btn:hover { background: #aa6034; }
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  color: white;
+  padding: 40px 0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+footer p {
+  font-size: 12px;
+  color: #a99b91;
+  line-height: 1.8;
+}
+
+footer .logo { color: white; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .menu-toggle { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    background: var(--cream);
+    flex-direction: column;
+    padding: 25px;
+    gap: 22px;
+    border-bottom: 1px solid #e9dfd4;
+  }
+
+  .nav-links.active { display: flex; }
+
+  .hero { padding: 45px 0 65px; }
+
+  .hero-grid,
+  .promo-grid,
+  .experience-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero-image {
+    height: 390px;
+    border-radius: 150px 150px 12px 12px;
+  }
+
+  .trust-grid { gap: 12px; }
+
+  .trust-item strong { font-size: 23px; }
+  .trust-item span { font-size: 10px; }
+
+  section.content-section { padding: 70px 0; }
+
+  .menu-grid { grid-template-columns: 1fr; }
+
+  .menu-card img { height: 280px; }
+
+  .promo h2, .experience-grid h2 { font-size: 35px; }
+
+  .promo img { height: 280px; }
+
+  .experience-grid img { height: 300px; }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+  .menu-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <a href="#" class="logo">KOPI<span>.</span>SENJA</a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Buka navigasi" aria-expanded="false">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#menu">Our Menu</a>
+      <a href="#about">About Us</a>
+      <a href="#review">Reviews</a>
+      <a href="#contact" class="btn">Order Now ↗</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">☕ YOUR DAILY COFFEE ESCAPE</div>
+
+      <h1>Good Coffee.<br>
+        <span>Better</span> Moments.</h1>
+
+      <p class="hero-desc">
+        Lebih dari sekadar kopi. Temukan rasa, suasana,
+        dan momen terbaik dalam setiap tegukan.
+        Karena setiap hari layak dimulai dengan sesuatu yang istimewa.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#menu" class="btn">Explore Our Menu →</a>
+        <a href="#about" class="text-link">Discover Our Story</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img
+        src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000"
+        alt="Freshly brewed specialty coffee">
+      <div class="image-tag">Made with love, served with warmth ✦</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="container trust-grid">
+    <div class="trust-item">
+      <strong>100%</strong>
+      <span>Selected Coffee Beans</span>
+    </div>
+    <div class="trust-item">
+      <strong>Fresh</strong>
+      <span>Daily Brewed Coffee</span>
+    </div>
+    <div class="trust-item">
+      <strong>Made</strong>
+      <span>With Passion & Love</span>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="content-section" id="menu">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">OUR FAVORITES</div>
+      <h2>Find Your Perfect Sip.</h2>
+      <p>Dibuat dari bahan berkualitas, diracik dengan penuh perhatian,
+      dan disajikan untuk menemani setiap momenmu.</p>
+    </div>
+
+    <div class="menu-grid">
+      <article class="menu-card">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800"
+          alt="Iced coffee latte">
+        <div class="menu-info">
+          <h3>Signature Latte</h3>
+          <p>Espresso premium dengan susu creamy yang lembut.</p>
+          <div class="menu-bottom">
+            <span class="price">Rp 25.000</span>
+            <span>☕</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=800"
+          alt="Cappuccino coffee">
+        <div class="menu-info">
+          <h3>Classic Cappuccino</h3>
+          <p>Perpaduan espresso, steamed milk, dan foam yang sempurna.</p>
+          <div class="menu-bottom">
+            <span class="price">Rp 23.000</span>
+            <span>☕</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=800"
+          alt="Black coffee">
+        <div class="menu-info">
+          <h3>Americano</h3>
+          <p>Bold, smooth, dan autentik untuk pecinta kopi sejati.</p>
+          <div class="menu-bottom">
+            <span class="price">Rp 18.000</span>
+            <span>☕</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<section class="promo">
+  <div class="container promo-grid">
+    <div>
+      <div class="eyebrow">SPECIAL OFFER</div>
+      <h2>Your First Sip Deserves Something Special.</h2>
+      <p>
+        Baru pertama kali mampir? Nikmati diskon 20% untuk
+        pembelian pertama. Saatnya menemukan kopi favoritmu!
+      </p>
+      <a href="#contact" class="btn">Claim Your Discount →</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1000"
+      alt="Coffee shop special coffee promotion">
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="content-section" id="about">
+  <div class="container experience-grid">
+    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1000"
+      alt="Cozy coffee shop interior">
+
+    <div>
+      <div class="eyebrow">MORE THAN JUST COFFEE</div>
+      <h2>A Place To Slow Down & Enjoy.</h2>
+      <p>
+        Kami percaya bahwa kopi yang baik bukan hanya tentang rasa.
+        Tetapi juga tentang cerita, pertemuan, dan momen sederhana
+        yang membuat hidup terasa lebih berarti.
+      </p>
+
+      <div class="feature">
+        <div class="feature-icon">🌱</div>
+        <div>
+          <h4>Quality Ingredients</h4>
+          <p>Biji kopi pilihan dan bahan berkualitas.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">☕</div>
+        <div>
+          <h4>Crafted With Passion</h4>
+          <p>Setiap cangkir diracik dengan sepenuh hati.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🤎</div>
+        <div>
+          <h4>Cozy Atmosphere</h4>
+          <p>Tempat nyaman untuk bekerja dan bersantai.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="content-section testimonial" id="review">
+  <div class="container">
+    <div class="quote">
+      <div class="eyebrow">HAPPY CUSTOMERS</div>
+      <div class="quote-text">
+        "Tempatnya nyaman banget, kopinya enak,
+        dan pelayanannya ramah. Definitely coming back!"
+      </div>
+      <div class="quote-author">
+        Sarah A.
+        <span>Regular Customer · Dummy Testimonial</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contact">
+  <h2>Your Coffee Moment Awaits.</h2>
+  <p>Jangan tunggu momen sempurna. Ciptakan momen terbaikmu bersama kami.</p>
+  <a class="btn"
+    href="https://wa.me/6281234567890?text=Halo%20Kopi%20Senja%2C%20saya%20ingin%20order!"
+    target="_blank" rel="noopener noreferrer">
+    Order via WhatsApp ↗
+  </a>
+</section>
+
+<footer>
+  <div class="container footer-content">
+    <div>
+      <a href="#" class="logo">KOPI<span>.</span>SENJA</a>
+      <p>Good coffee, better moments.</p>
+    </div>
+    <p>© 2026 Kopi Senja. All rights reserved.<br>
+      Jl. Coffee Street No. 12, Indonesia
+    </p>
+  </div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('active');
+  menuToggle.setAttribute('aria-expanded', isOpen);
+  menuToggle.textContent = isOpen ? '×' : '☰';
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.textContent = '☰';
+  });
+});
+</script>
+
+</body>
+</html>
