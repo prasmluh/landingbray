@@ -1,0 +1,775 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RasaNusa - Camilan lokal berkualitas, dibuat dengan bahan pilihan dan penuh cita rasa.">
+<title>RasaNusa — Cita Rasa Lokal, Kualitas Istimewa</title>
+
+<style>
+:root {
+  --primary: #244b38;
+  --secondary: #d8a65c;
+  --cream: #faf8f2;
+  --dark: #20251f;
+  --muted: #777d73;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--dark);
+  background: var(--cream);
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+/* NAVBAR */
+header {
+  background: rgba(250,248,242,.96);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #eae7df;
+}
+
+nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--secondary); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover { color: var(--secondary); }
+
+.btn {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: .25s;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #183729;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+/* HERO */
+.hero {
+  padding: 90px 0;
+  background: var(--cream);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.eyebrow {
+  color: #a77b37;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.13;
+  letter-spacing: -2px;
+  color: var(--primary);
+  margin-bottom: 22px;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 470px;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.hero-image {
+  min-height: 430px;
+  border-radius: 16px;
+  background:
+    linear-gradient(0deg, rgba(0,0,0,.10), transparent),
+    url('https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1000&q=85')
+    center/cover;
+  position: relative;
+}
+
+.image-label {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  background: white;
+  padding: 14px 20px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* TRUST */
+.trust {
+  padding: 27px 0;
+  background: var(--primary);
+  color: white;
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  text-align: center;
+  gap: 20px;
+}
+
+.trust strong {
+  display: block;
+  font-size: 19px;
+}
+
+.trust span {
+  color: #d3dfd5;
+  font-size: 12px;
+}
+
+/* SECTION */
+section { padding: 85px 0; }
+
+.section-heading {
+  text-align: center;
+  max-width: 590px;
+  margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+  color: var(--primary);
+  font-size: clamp(28px,4vw,39px);
+  line-height: 1.2;
+  margin-bottom: 14px;
+  letter-spacing: -1px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* BENEFITS */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+}
+
+.benefit {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid #eeeae1;
+}
+
+.benefit-icon {
+  font-size: 30px;
+  margin-bottom: 17px;
+}
+
+.benefit h3 {
+  color: var(--primary);
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.benefit p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* PRODUCTS */
+.products { background: #f0eee5; }
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0,0,0,.08);
+}
+
+.product-image {
+  height: 225px;
+  background-size: cover;
+  background-position: center;
+}
+
+.product-content { padding: 22px; }
+
+.product-content h3 {
+  color: var(--primary);
+  margin-bottom: 7px;
+}
+
+.product-content p {
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 42px;
+}
+
+.price {
+  display: block;
+  color: #a77b37;
+  font-weight: 800;
+  font-size: 20px;
+  margin: 15px 0;
+}
+
+/* ABOUT */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.about-image {
+  height: 390px;
+  border-radius: 15px;
+  background: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1000&q=85') center/cover;
+}
+
+.about-content h2 {
+  color: var(--primary);
+  font-size: 38px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+/* TESTIMONIAL */
+.testimonials { background: #f0eee5; }
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.review {
+  background: white;
+  padding: 27px;
+  border-radius: 12px;
+}
+
+.stars {
+  color: #d49b3c;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.review p {
+  font-size: 14px;
+  color: #62675f;
+  margin-bottom: 20px;
+}
+
+.review strong {
+  color: var(--primary);
+  font-size: 14px;
+}
+
+/* CTA */
+.cta {
+  background: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.cta h2 {
+  font-size: clamp(28px,4vw,42px);
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.cta p {
+  color: #d3dfd5;
+  margin-bottom: 27px;
+}
+
+.cta .btn {
+  background: var(--secondary);
+  color: #20251f;
+}
+
+/* FAQ */
+.faq-list {
+  max-width: 750px;
+  margin: auto;
+}
+
+details {
+  background: white;
+  padding: 20px 23px;
+  margin-bottom: 12px;
+  border: 1px solid #ece9e1;
+  border-radius: 8px;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+details p {
+  color: var(--muted);
+  font-size: 14px;
+  padding-top: 12px;
+}
+
+/* FOOTER */
+footer {
+  background: #192c22;
+  color: white;
+  padding: 45px 0 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 35px;
+}
+
+footer h3, footer h4 { margin-bottom: 14px; }
+
+footer p, footer a {
+  color: #bdc9bf;
+  font-size: 13px;
+}
+
+footer a {
+  display: block;
+  margin-bottom: 9px;
+}
+
+.copyright {
+  border-top: 1px solid #395044;
+  padding-top: 18px;
+  text-align: center;
+  font-size: 12px;
+  color: #aab9ae;
+}
+
+/* MOBILE */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 25px;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+@media(max-width: 768px) {
+  .menu-toggle { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    padding: 25px 5%;
+    background: var(--cream);
+    flex-direction: column;
+    align-items: flex-start;
+    border-top: 1px solid #eee;
+  }
+
+  .nav-links.active { display: flex; }
+
+  .nav-cta { display: none; }
+
+  .hero { padding: 55px 0; }
+
+  .hero-grid, .about-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero-image { min-height: 310px; }
+
+  .trust-grid { gap: 10px; }
+
+  .trust strong { font-size: 16px; }
+
+  .trust span { font-size: 10px; }
+
+  section { padding: 65px 0; }
+
+  .benefits-grid, .product-grid,
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-image { height: 250px; }
+
+  .about-image { height: 290px; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">Rasa<span>Nusa.</span></a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Buka navigasi" aria-expanded="false">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#keunggulan">Keunggulan</a></li>
+        <li><a href="#produk">Produk</a></li>
+        <li><a href="#tentang">Tentang Kami</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <a href="https://wa.me/6281234567890"
+         class="btn btn-primary nav-cta">Hubungi Kami</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Cita Rasa Lokal, Kualitas Istimewa</div>
+      <h1>Rasa Istimewa, Dibuat dengan Sepenuh Hati.</h1>
+      <p>
+        Nikmati camilan lokal dengan bahan pilihan, rasa autentik,
+        dan kualitas terbaik. Teman sempurna untuk setiap momen
+        bersama orang tersayang.
+      </p>
+      <div class="hero-buttons">
+        <a href="#produk" class="btn btn-primary">Lihat Produk Kami →</a>
+        <a href="https://wa.me/6281234567890"
+           class="btn btn-outline">Pesan Sekarang</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <div class="image-label">
+        ✨ Dibuat dengan bahan berkualitas
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="container trust-grid">
+    <div><strong>100%</strong><span> Bahan Pilihan</span></div>
+    <div><strong>Fresh</strong><span> Dibuat Setiap Hari*</span></div>
+    <div><strong>Lokal</strong><span> Bangga Produk Indonesia</span></div>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section id="keunggulan">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Mengapa RasaNusa?</div>
+      <h2>Bukan Sekadar Camilan Biasa</h2>
+      <p>Kami percaya kualitas terbaik dimulai dari bahan pilihan dan proses pembuatan yang penuh perhatian.</p>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit">
+        <div class="benefit-icon">🌿</div>
+        <h3>Bahan Berkualitas</h3>
+        <p>Menggunakan bahan pilihan untuk menghasilkan rasa dan kualitas yang konsisten.</p>
+      </div>
+
+      <div class="benefit">
+        <div class="benefit-icon">👩‍🍳</div>
+        <h3>Dibuat dengan Teliti</h3>
+        <p>Setiap produk dipersiapkan dengan perhatian terhadap detail dan kualitas.</p>
+      </div>
+
+      <div class="benefit">
+        <div class="benefit-icon">❤️</div>
+        <h3>Cita Rasa Autentik</h3>
+        <p>Menghadirkan kelezatan lokal yang cocok untuk berbagai suasana dan kesempatan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="produk">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Pilihan Favorit</div>
+      <h2>Temukan Favoritmu</h2>
+      <p>Produk pilihan dengan cita rasa yang membuat setiap momen lebih istimewa.</p>
+    </div>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-image"
+          style="background-image:url('https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="product-content">
+          <h3>Snack Original</h3>
+          <p>Camilan renyah dengan rasa autentik dan kualitas pilihan.</p>
+          <span class="price">Rp25.000</span>
+          <a class="btn btn-primary"
+             href="https://wa.me/6281234567890?text=Halo%20saya%20ingin%20pesan%20Snack%20Original">
+             Pesan Produk
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-image"
+          style="background-image:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="product-content">
+          <h3>Snack Premium</h3>
+          <p>Varian spesial dengan sensasi rasa yang lebih istimewa.</p>
+          <span class="price">Rp35.000</span>
+          <a class="btn btn-primary"
+             href="https://wa.me/6281234567890?text=Halo%20saya%20ingin%20pesan%20Snack%20Premium">
+             Pesan Produk
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-image"
+          style="background-image:url('https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="product-content">
+          <h3>Paket Hampers</h3>
+          <p>Pilihan bingkisan spesial untuk orang-orang tersayang.</p>
+          <span class="price">Rp75.000</span>
+          <a class="btn btn-primary"
+             href="https://wa.me/6281234567890?text=Halo%20saya%20ingin%20pesan%20Paket%20Hampers">
+             Pesan Produk
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="tentang">
+  <div class="container about-grid">
+    <div class="about-image"></div>
+    <div class="about-content">
+      <div class="eyebrow">Cerita Kami</div>
+      <h2>Berawal dari Kecintaan terhadap Produk Lokal.</h2>
+      <p>
+        RasaNusa hadir dengan semangat memperkenalkan produk
+        lokal berkualitas kepada lebih banyak orang.
+      </p>
+      <p>
+        Kami mengutamakan kualitas bahan, proses produksi yang
+        diperhatikan, serta pelayanan yang ramah untuk setiap pelanggan.
+      </p>
+      <a href="https://wa.me/6281234567890"
+         class="btn btn-primary">Kenali Kami Lebih Dekat →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Kata Pelanggan</div>
+      <h2>Cerita dari Mereka yang Sudah Mencoba</h2>
+      <p>Kepuasan pelanggan adalah motivasi kami untuk terus berkembang.</p>
+    </div>
+
+    <div class="testimonial-grid">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Rasanya enak, kualitasnya bagus, dan packaging-nya juga menarik. Recommended!"</p>
+        <strong>— Pelanggan 01</strong>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Pelayanannya ramah dan proses pemesanannya mudah. Pasti akan order lagi."</p>
+        <strong>— Pelanggan 02</strong>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Cocok banget buat camilan keluarga. Rasanya bikin ingin beli lagi."</p>
+        <strong>— Pelanggan 03</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Informasi</div>
+      <h2>Pertanyaan yang Sering Diajukan</h2>
+      <p>Informasi singkat untuk membantu Anda berbelanja dengan nyaman.</p>
+    </div>
+
+    <div class="faq-list">
+      <details>
+        <summary>Bagaimana cara melakukan pemesanan?</summary>
+        <p>Pilih produk yang diinginkan, klik tombol pesan, kemudian lanjutkan percakapan melalui WhatsApp.</p>
+      </details>
+      <details>
+        <summary>Apakah tersedia pengiriman?</summary>
+        <p>Ya, silakan hubungi tim kami untuk informasi pilihan pengiriman dan jangkauan layanan.</p>
+      </details>
+      <details>
+        <summary>Apakah menerima pesanan dalam jumlah besar?</summary>
+        <p>Kami menerima pertanyaan untuk pemesanan grosir maupun kebutuhan acara. Hubungi kami untuk informasi lebih lanjut.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <h2>Sudah Siap Menikmati Kelezatannya?</h2>
+    <p>Jangan lewatkan produk pilihan kami. Hubungi kami dan pesan sekarang!</p>
+    <a href="https://wa.me/6281234567890"
+       class="btn">Pesan Melalui WhatsApp →</a>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>RasaNusa.</h3>
+        <p>Menghadirkan cita rasa lokal dengan kualitas istimewa. Mendukung UMKM, mencintai produk Indonesia.</p>
+      </div>
+      <div>
+        <h4>Navigasi</h4>
+        <a href="#home">Beranda</a>
+        <a href="#produk">Produk</a>
+        <a href="#tentang">Tentang Kami</a>
+      </div>
+      <div>
+        <h4>Hubungi Kami</h4>
+        <a href="https://wa.me/6281234567890">WhatsApp</a>
+        <a href="#">Instagram</a>
+        <a href="#">Alamat Usaha</a>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 RasaNusa. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('active');
+  menuToggle.setAttribute('aria-expanded', isOpen);
+  menuToggle.textContent = isOpen ? '✕' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.textContent = '☰';
+  });
+});
+</script>
+
+</body>
+</html>
