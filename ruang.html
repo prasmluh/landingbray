@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RuangLaju Studio membantu bisnis membangun landing page profesional yang cepat, responsif, dan dirancang untuk mengubah pengunjung menjadi pelanggan.">
+  <meta name="theme-color" content="#10131f">
+  <title>RuangLaju Studio — Landing Page yang Menggerakkan Bisnis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f8fc;
+      --ink: #151827;
+      --muted: #687086;
+      --dark: #10131f;
+      --dark-soft: #171b2a;
+      --line: #e7e9f1;
+      --purple: #7658f5;
+      --purple-dark: #6344e8;
+      --lime: #c9f36a;
+      --white: #fff;
+      --radius: 22px;
+      --shadow: 0 22px 70px rgba(23, 27, 48, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "DM Sans", sans-serif; line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1,h2,h3,h4,p { margin-top: 0; }
+    h1,h2,h3,h4 { font-family: "Manrope", sans-serif; line-height: 1.15; letter-spacing: -.04em; }
+    a { color: inherit; text-decoration: none; }
+    button,input,textarea,select { font: inherit; }
+    .container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .announcement {
+      background: var(--lime); color: #202713; text-align: center;
+      padding: 9px 16px; font-size: 12px; font-weight: 700; letter-spacing: .02em;
+    }
+    .nav-wrap { position: sticky; top: 0; z-index: 20; background: rgba(16,19,31,.94); backdrop-filter: blur(16px); }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; color: white; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-family: Manrope,sans-serif; font-size: 17px; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--lime); color: var(--dark); font-weight: 900; font-size: 19px; transform: rotate(-7deg); }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #c4c8d5; font-size: 13px; font-weight: 600; }
+    .nav-links a:hover { color: white; }
+    .nav-cta,.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 999px; padding: 13px 20px; background: var(--purple); color: white; font-weight: 700; font-size: 13px; transition: .2s ease; cursor: pointer; }
+    .nav-cta:hover,.btn:hover { background: var(--purple-dark); transform: translateY(-2px); }
+    .btn-light { background: white; color: var(--dark); }
+    .btn-light:hover { background: var(--lime); color: var(--dark); }
+    .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,.25); color: white; }
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+    .menu-toggle { display: none; background: none; border: 0; color: white; font-size: 25px; cursor: pointer; }
+    .hero { background: var(--dark); color: white; padding: 88px 0 100px; overflow: hidden; position: relative; }
+    .hero:before { content:""; position:absolute; width:620px; height:620px; border-radius:50%; background:radial-gradient(circle,rgba(118,88,245,.28),transparent 68%); right:-150px; top:-210px; pointer-events:none; }
+    .hero-grid { display:grid; grid-template-columns: 1.05fr .95fr; align-items:center; gap:65px; position:relative; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:var(--lime); font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin-bottom:22px; }
+    .eyebrow:before { content:""; width:22px; height:2px; background:currentColor; }
+    .hero h1 { font-size:clamp(42px,5.6vw,70px); max-width:680px; margin-bottom:24px; }
+    .hero h1 span { color:var(--lime); }
+    .hero-copy { color:#b5bacb; font-size:16px; max-width:520px; margin-bottom:30px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:35px; }
+    .hero-proof { display:flex; align-items:center; gap:14px; color:#aeb4c6; font-size:12px; }
+    .avatar-stack { display:flex; }
+    .avatar { width:30px; height:30px; display:grid; place-items:center; border:2px solid var(--dark); border-radius:50%; margin-left:-7px; background:#e9c7a4; color:#392a24; font-size:10px; font-weight:800; }
+    .avatar:first-child { margin-left:0; background:#c9d8ff; }
+    .avatar:nth-child(2) { background:#f2c2c8; }
+    .avatar:nth-child(3) { background:#d7e7a8; }
+    .hero-visual { position:relative; min-height:440px; display:flex; align-items:center; justify-content:center; }
+    .orbit { position:absolute; width:420px; height:420px; border:1px solid rgba(255,255,255,.09); border-radius:50%; }
+    .orbit:after { content:""; position:absolute; inset:42px; border:1px dashed rgba(255,255,255,.12); border-radius:50%; }
+    .browser { position:relative; z-index:2; width:min(100%,440px); border-radius:17px; background:white; padding:11px; box-shadow:0 35px 90px rgba(0,0,0,.38); transform:rotate(-3deg); }
+    .browser-top { display:flex; align-items:center; gap:5px; padding:4px 5px 11px; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#ff7777; }.dot:nth-child(2){background:#ffc75f}.dot:nth-child(3){background:#7edb9b}
+    .address { margin-left:10px; height:17px; border-radius:5px; background:#f0f1f6; flex:1; }
+    .mock-page { border-radius:10px; overflow:hidden; background:#f2f0ff; padding:23px 21px 20px; color:#202139; }
+    .mock-nav { display:flex; justify-content:space-between; align-items:center; font-size:8px; font-weight:800; margin-bottom:25px; }
+    .mock-pill { background:#7658f5; color:white; border-radius:20px; padding:6px 10px; font-size:7px; }
+    .mock-page h3 { font-size:24px; max-width:245px; margin-bottom:9px; }
+    .mock-page p { font-size:8px; color:#74748d; max-width:220px; margin-bottom:14px; }
+    .mock-button { display:inline-block; padding:8px 12px; border-radius:6px; background:#c9f36a; font-size:8px; font-weight:800; }
+    .mock-image { height:130px; margin-top:19px; border-radius:9px; background:linear-gradient(135deg,#d7d0ff,#8c77f5 55%,#f3c6b9); position:relative; overflow:hidden; }
+    .mock-image:before { content:""; position:absolute; width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.38);right:35px;top:15px; }
+    .mock-image:after { content:""; position:absolute; width:95px;height:145px;border-radius:48px 48px 12px 12px;background:linear-gradient(145deg,#24233c,#7771a8);right:58px;top:42px;transform:rotate(-12deg); }
+    .float-card { position:absolute; z-index:3; background:white; color:var(--ink); padding:14px 16px; border-radius:13px; box-shadow:var(--shadow); font-size:10px; }
+    .float-card strong { display:block; font:800 20px Manrope; letter-spacing:-.04em; }
+    .float-one { top:45px; right:-5px; }.float-two { bottom:35px; left:-12px; }
+    .float-icon { display:inline-grid; place-items:center; width:25px;height:25px;border-radius:8px;background:#eff9d9;margin-right:7px; }
+    .trust-strip { background:white; border-bottom:1px solid var(--line); }
+    .trust-inner { min-height:104px; display:flex; align-items:center; justify-content:space-between; gap:25px; }
+    .trust-label { color:#8990a2; font-size:11px; font-weight:700; max-width:130px; }
+    .trust-item { color:#8c91a1; font:800 15px Manrope; letter-spacing:-.04em; }
+    section { padding:100px 0; }
+    .section-head { max-width:650px; margin-bottom:48px; }
+    .section-kicker { color:var(--purple); font-size:11px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; margin-bottom:13px; }
+    .section-head h2 { font-size:clamp(32px,4vw,47px); margin-bottom:16px; }
+    .section-head p { color:var(--muted); font-size:15px; margin-bottom:0; }
+    .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .service-card { background:white; border:1px solid var(--line); border-radius:var(--radius); padding:28px; transition:.25s; }
+    .service-card:hover { transform:translateY(-5px); box-shadow:var(--shadow); border-color:#d7d0ff; }
+    .service-icon { width:47px;height:47px;border-radius:14px;background:#f0edff;color:var(--purple);display:grid;place-items:center;font-size:21px;margin-bottom:23px; }
+    .service-card h3 { font-size:19px; margin-bottom:10px; }
+    .service-card p { color:var(--muted); font-size:13px; margin-bottom:18px; }
+    .service-card ul { list-style:none; padding:0; margin:0; color:#4e566a; font-size:12px; }
+    .service-card li { margin-top:9px; }.service-card li:before { content:"✓"; color:var(--purple); font-weight:900; margin-right:8px; }
+    .work-section { background:#eeeff6; }
+    .work-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .work-card { background:white; border-radius:var(--radius); overflow:hidden; border:1px solid #e4e5ed; }
+    .work-preview { min-height:280px; padding:25px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .preview-a { background:#dce8df; }.preview-b { background:#f2dfd6; }.preview-c { background:#e3def8; }.preview-d { background:#e9e9e4; }
+    .mini-site { width:88%; min-height:215px; background:#fffdf9; box-shadow:0 15px 40px rgba(20,20,30,.13); border-radius:8px; padding:17px; transform:rotate(-2deg); }
+    .mini-site.alt { transform:rotate(2deg); background:#fff; }
+    .mini-top { display:flex; justify-content:space-between; font-size:7px; font-weight:800; margin-bottom:25px; }
+    .mini-label { font-size:6px; color:#7d7d7d; letter-spacing:.12em; text-transform:uppercase; }
+    .mini-site h4 { font-size:23px; max-width:230px; margin:8px 0; }
+    .mini-site p { font-size:7px; color:#858585; max-width:200px; margin-bottom:12px; }
+    .mini-cta { display:inline-block; background:#1f3b32; color:white; border-radius:4px; padding:7px 10px; font-size:6px; }
+    .mini-shape { height:68px; margin-top:12px; border-radius:5px; background:linear-gradient(110deg,#c5d7c8,#799b84); }
+    .mini-site.alt .mini-cta { background:#bb644c; }.mini-site.alt .mini-shape { background:linear-gradient(110deg,#f0c9b6,#bd6f58); }
+    .work-info { padding:23px 25px 25px; }
+    .work-meta { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    .tag { background:#f1efff; color:#6b50e8; padding:5px 9px; border-radius:30px; font-size:9px; font-weight:800; }
+    .work-info h3 { font-size:20px; margin-bottom:7px; }
+    .work-info p { color:var(--muted); font-size:12px; margin-bottom:0; }
+    .process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+    .step { border-top:1px solid #dfe1e9; padding-top:22px; }
+    .step-num { color:var(--purple); font:800 12px Manrope; margin-bottom:24px; }
+    .step h3 { font-size:17px; margin-bottom:9px; }
+    .step p { color:var(--muted); font-size:12px; margin:0; }
+    .pricing-section { background:var(--dark); color:white; }
+    .pricing-section .section-head p { color:#aeb4c5; }
+    .pricing-section .section-kicker { color:var(--lime); }
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; align-items:stretch; }
+    .price-card { background:#1a1e2d; border:1px solid #303548; border-radius:var(--radius); padding:28px; position:relative; }
+    .price-card.featured { background:#f8f8fc; color:var(--ink); border-color:var(--lime); transform:translateY(-9px); }
+    .popular { position:absolute; right:17px; top:17px; background:var(--lime); color:#202713; font-size:9px; font-weight:900; padding:6px 9px; border-radius:30px; }
+    .price-name { font:800 17px Manrope; margin-bottom:8px; }
+    .price-desc { color:#aeb4c5; font-size:11px; min-height:38px; margin-bottom:22px; }
+    .featured .price-desc { color:var(--muted); }
+    .price { font:800 31px Manrope; letter-spacing:-.06em; margin-bottom:4px; }
+    .price small { font:500 11px "DM Sans"; letter-spacing:0; color:#aeb4c5; }
+    .featured .price small { color:var(--muted); }
+    .price-note { font-size:10px; color:#aeb4c5; margin-bottom:22px; }
+    .featured .price-note { color:var(--muted); }
+    .price-line { height:1px; background:#34394a; margin:21px 0; }.featured .price-line { background:var(--line); }
+    .price-card ul { list-style:none; padding:0; margin:0 0 25px; font-size:11px; color:#d3d6e0; }
+    .featured ul { color:#535b70; }
+    .price-card li { margin:11px 0; }.price-card li:before { content:"✓"; color:var(--lime); font-weight:900; margin-right:9px; }.featured li:before { color:var(--purple); }
+    .price-card .btn { width:100%; }
+    .featured .btn { background:var(--purple); color:white; }
+    .pricing-foot { color:#9da4b8; font-size:11px; text-align:center; margin:27px 0 0; }
+    .testimonial-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .quote-card { background:white; border:1px solid var(--line); border-radius:var(--radius); padding:29px; }
+    .stars { color:#e8a83e; letter-spacing:3px; font-size:13px; margin-bottom:17px; }
+    .quote-card blockquote { margin:0 0 24px; font:600 16px/1.55 Manrope; letter-spacing:-.025em; }
+    .person { display:flex; align-items:center; gap:11px; }
+    .person-avatar { width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:#e7e2ff;color:#6249db;font-weight:800;font-size:12px; }
+    .person strong { display:block; font-size:11px; }.person span { display:block; color:var(--muted); font-size:10px; }
+    .faq-section { background:#eeeff6; }
+    .faq-wrap { display:grid; grid-template-columns:.8fr 1.2fr; gap:65px; }
+    .faq-list { border-top:1px solid #d8dbe5; }
+    details { border-bottom:1px solid #d8dbe5; padding:19px 0; }
+    summary { cursor:pointer; list-style:none; font:700 14px Manrope; display:flex; justify-content:space-between; gap:20px; }
+    summary::-webkit-details-marker { display:none; }
+    summary:after { content:"+"; color:var(--purple); font-size:20px; line-height:1; }
+    details[open] summary:after { content:"−"; }
+    details p { color:var(--muted); font-size:12px; margin:13px 25px 0 0; }
+    .contact-section { background:var(--dark); color:white; }
+    .contact-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:70px; align-items:start; }
+    .contact-section .section-kicker { color:var(--lime); }
+    .contact-section h2 { font-size:clamp(34px,4vw,48px); margin-bottom:17px; }
+    .contact-copy { color:#aeb4c5; font-size:14px; margin-bottom:30px; }
+    .contact-detail { display:flex; align-items:center; gap:12px; color:#dce0eb; font-size:12px; margin:14px 0; }
+    .contact-detail b { color:var(--lime); font-size:17px; width:25px; }
+    .contact-form { background:white; color:var(--ink); padding:30px; border-radius:var(--radius); }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+    .field { margin-bottom:15px; }
+    .field label { display:block; font-size:10px; font-weight:800; margin-bottom:7px; color:#4f566b; }
+    .field input,.field textarea,.field select { width:100%; border:1px solid #e3e5ed; border-radius:9px; padding:12px 13px; outline:none; background:#fbfbfd; color:var(--ink); font-size:12px; }
+    .field input:focus,.field textarea:focus,.field select:focus { border-color:var(--purple); box-shadow:0 0 0 3px rgba(118,88,245,.1); }
+    .field textarea { resize:vertical; min-height:95px; }
+    .contact-form .btn { width:100%; }
+    .form-note { font-size:9px; color:#9298a8; text-align:center; margin:12px 0 0; }
+    footer { background:#0b0e17; color:#9298a8; padding:27px 0; font-size:10px; }
+    .footer-inner { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    footer .brand { color:white; font-size:14px; }
+    .footer-links { display:flex; gap:20px; }
+    .footer-links a:hover { color:white; }
+    @media (max-width: 900px) {
+      .hero-grid { gap:30px; }.hero-visual { min-height:370px; }.orbit { width:340px;height:340px; }
+      .services-grid,.pricing-grid { grid-template-columns:1fr 1fr; }
+      .price-card:last-child { grid-column:1/-1; }
+      .process-grid { grid-template-columns:1fr 1fr; row-gap:30px; }
+      .faq-wrap { gap:35px; }
+    }
+    @media (max-width: 680px) {
+      .container { width:min(100% - 36px, 520px); }
+      .announcement { font-size:10px; }
+      nav { min-height:67px; }.menu-toggle { display:block; }
+      .nav-links { display:none; position:absolute; top:67px; left:0; right:0; padding:20px 24px 25px; background:var(--dark); flex-direction:column; align-items:flex-start; gap:18px; border-top:1px solid #282d3d; }
+      .nav-links.open { display:flex; }.nav-cta { display:none; }
+      .hero { padding:66px 0 65px; }.hero-grid { grid-template-columns:1fr; gap:22px; }
+      .hero h1 { font-size:43px; }.hero-copy { font-size:14px; }
+      .hero-visual { min-height:340px; }.browser { width:88%; }.orbit { width:310px;height:310px; }
+      .float-one { right:0; top:20px; }.float-two { left:0; bottom:14px; }
+      .trust-inner { padding:23px 0; justify-content:center; flex-wrap:wrap; gap:17px 25px; }
+      .trust-label { width:100%; text-align:center; max-width:none; }.trust-item { font-size:12px; }
+      section { padding:72px 0; }.section-head { margin-bottom:32px; }.section-head h2 { font-size:34px; }
+      .services-grid,.work-grid,.pricing-grid,.testimonial-grid,.faq-wrap,.contact-grid { grid-template-columns:1fr; }
+      .price-card:last-child { grid-column:auto; }.price-card.featured { transform:none; }
+      .work-preview { min-height:235px; }.process-grid { gap:27px 18px; }
+      .faq-wrap { gap:8px; }.contact-grid { gap:35px; }
+      .contact-form { padding:22px; }.form-row { grid-template-columns:1fr; gap:0; }
+      .footer-inner { flex-direction:column; text-align:center; }.footer-links { flex-wrap:wrap; justify-content:center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Slot pengerjaan bulan ini tersedia · Konsultasi awal tanpa biaya</div>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="brand" href="#beranda" aria-label="RuangLaju Studio">
+        <span class="brand-mark">R</span> ruanglaju<span style="color:var(--lime)">.</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#layanan">Layanan</a>
+        <a href="#portofolio">Portofolio</a>
+        <a href="#proses">Proses kerja</a>
+        <a href="#harga">Harga</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="nav-cta" href="#kontak">Konsultasi gratis <span>↗</span></a>
+    </nav>
+  </div>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Landing page studio</div>
+          <h1>Ubah pengunjung jadi <span>pelanggan.</span></h1>
+          <p class="hero-copy">Kami merancang dan membangun landing page profesional yang menjelaskan nilai bisnis Anda, membangun kepercayaan, dan mengarahkan calon pelanggan untuk mengambil tindakan.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#kontak">Mulai proyek Anda <span>↗</span></a>
+            <a class="btn btn-outline" href="#portofolio">Lihat portofolio</a>
+          </div>
+          <div class="hero-proof">
+            <div class="avatar-stack"><span class="avatar">A</span><span class="avatar">N</span><span class="avatar">D</span></div>
+            <span>Partner digital untuk bisnis yang ingin tumbuh lebih terarah.</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Tampilan desain landing page">
+          <div class="orbit"></div>
+          <div class="browser">
+            <div class="browser-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="address"></div></div>
+            <div class="mock-page">
+              <div class="mock-nav"><span>STUDIO / YOUR BRAND</span><span class="mock-pill">MULAI SEKARANG ↗</span></div>
+              <h3>Make your next move matter.</h3>
+              <p>Solusi yang dirancang untuk membantu bisnis melangkah lebih jauh.</p>
+              <span class="mock-button">Temukan solusi →</span>
+              <div class="mock-image"></div>
+            </div>
+          </div>
+          <div class="float-card float-one"><span class="float-icon">✦</span><strong>Mobile first</strong>Nyaman di setiap layar</div>
+          <div class="float-card float-two"><strong>01 — 01</strong>Strategi hingga publikasi</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-inner">
+        <div class="trust-label">Dirancang untuk berbagai kebutuhan bisnis</div>
+        <div class="trust-item">PERSONAL BRAND</div>
+        <div class="trust-item">PROFESSIONAL SERVICE</div>
+        <div class="trust-item">ONLINE STORE</div>
+        <div class="trust-item">EDUCATION</div>
+      </div>
+    </div>
+
+    <section id="layanan">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Apa yang kami kerjakan</div>
+          <h2>Lebih dari sekadar halaman yang terlihat menarik.</h2>
+          <p>Setiap elemen memiliki tujuan: menyampaikan pesan dengan jelas, menjawab keraguan calon pelanggan, dan membuat langkah berikutnya terasa mudah.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">✳</div>
+            <h3>Landing Page Bisnis</h3>
+            <p>Halaman khusus untuk memperkenalkan produk atau layanan dan mengarahkan pengunjung menuju satu tujuan utama.</p>
+            <ul><li>Struktur konten strategis</li><li>Desain sesuai identitas brand</li><li>Tombol CTA yang jelas</li></ul>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">▧</div>
+            <h3>Sales Page</h3>
+            <p>Halaman penawaran yang menyusun manfaat, keunggulan, bukti pendukung, dan detail produk secara meyakinkan.</p>
+            <ul><li>Copywriting berorientasi manfaat</li><li>Detail paket dan penawaran</li><li>FAQ untuk menjawab keberatan</li></ul>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">⌘</div>
+            <h3>Website Personal Brand</h3>
+            <p>Bangun kehadiran digital yang profesional untuk memperkuat kredibilitas dan memudahkan orang mengenal Anda.</p>
+            <ul><li>Profil dan keahlian</li><li>Showcase karya atau layanan</li><li>Kontak dan tautan sosial</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-section" id="portofolio">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Pilihan karya</div>
+          <h2>Desain yang punya karakter dan arah.</h2>
+          <p>Setiap bisnis membutuhkan pendekatan visual dan alur komunikasi yang berbeda. Berikut beberapa arah desain yang dapat dikembangkan sesuai kebutuhan brand Anda.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-card">
+            <div class="work-preview preview-a"><div class="mini-site"><div class="mini-top"><span>BOTANICA SKIN</span><span>SHOP&nbsp;&nbsp; ABOUT</span></div><div class="mini-label">RITUAL FOR YOUR SKIN</div><h4>Feel good in your own skin.</h4><p>Perawatan kulit harian dengan formula yang dipilih secara cermat.</p><span class="mini-cta">JELAJAHI PRODUK ↗</span><div class="mini-shape"></div></div></div>
+            <div class="work-info"><div class="work-meta"><span class="tag">Beauty & skincare</span><span class="tag">Product landing page</span></div><h3>Botanica Skin</h3><p>Pengalaman produk yang bersih dan editorial, dengan fokus pada manfaat, kandungan, dan ajakan eksplorasi produk.</p></div>
+          </article>
+          <article class="work-card">
+            <div class="work-preview preview-b"><div class="mini-site alt"><div class="mini-top"><span>ATELIER LIVING</span><span>COLLECTION&nbsp;&nbsp; CONTACT</span></div><div class="mini-label">RUANG YANG BERCERITA</div><h4>Make room for better living.</h4><p>Furniture pilihan untuk ruang yang terasa lebih personal.</p><span class="mini-cta">LIHAT KOLEKSI ↗</span><div class="mini-shape"></div></div></div>
+            <div class="work-info"><div class="work-meta"><span class="tag">Home & living</span><span class="tag">Brand showcase</span></div><h3>Atelier Living</h3><p>Tampilan hangat dan minimalis untuk menonjolkan karakter produk serta membangun pengalaman brand yang konsisten.</p></div>
+          </article>
+          <article class="work-card">
+            <div class="work-preview preview-c"><div class="mini-site alt"><div class="mini-top"><span>GROWTH CLASS</span><span>PROGRAM&nbsp;&nbsp; MENTOR</span></div><div class="mini-label">BELAJAR DENGAN ARAH</div><h4>Build skills. Create impact.</h4><p>Program belajar praktis untuk membantu Anda berkembang.</p><span class="mini-cta">PELAJARI PROGRAM ↗</span><div class="mini-shape" style="background:linear-gradient(110deg,#c9c0f2,#7764bd)"></div></div></div>
+            <div class="work-info"><div class="work-meta"><span class="tag">Education</span><span class="tag">Sales page</span></div><h3>Growth Class</h3><p>Alur informasi yang terstruktur dari pengenalan program, materi, hingga informasi pendaftaran.</p></div>
+          </article>
+          <article class="work-card">
+            <div class="work-preview preview-d"><div class="mini-site"><div class="mini-top"><span>ADVISORY PARTNER</span><span>ABOUT&nbsp;&nbsp; SERVICES</span></div><div class="mini-label">STRATEGY WITH CLARITY</div><h4>Move your business forward.</h4><p>Pendampingan profesional untuk keputusan bisnis yang lebih terarah.</p><span class="mini-cta">JADWALKAN DISKUSI ↗</span><div class="mini-shape" style="background:linear-gradient(110deg,#c9c9bd,#7d8170)"></div></div></div>
+            <div class="work-info"><div class="work-meta"><span class="tag">Professional service</span><span class="tag">Lead generation</span></div><h3>Advisory Partner</h3><p>Desain korporat yang tegas dengan penekanan pada kredibilitas, layanan, dan kemudahan menghubungi tim.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proses">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Cara kerja</div>
+          <h2>Proses jelas. Komunikasi tetap terbuka.</h2>
+          <p>Anda mengetahui apa yang sedang dikerjakan, apa yang perlu disiapkan, dan kapan proyek bergerak ke tahap berikutnya.</p>
+        </div>
+        <div class="process-grid">
+          <div class="step"><div class="step-num">01 / DISCOVERY</div><h3>Diskusi kebutuhan</h3><p>Kami memahami bisnis, target audiens, tujuan halaman, referensi visual, dan materi yang sudah tersedia.</p></div>
+          <div class="step"><div class="step-num">02 / DIRECTION</div><h3>Strategi & desain</h3><p>Struktur halaman dan arah visual disusun agar pesan utama mudah dipahami oleh calon pelanggan.</p></div>
+          <div class="step"><div class="step-num">03 / DEVELOPMENT</div><h3>Pengembangan</h3><p>Desain diwujudkan menjadi halaman responsif, dilengkapi tautan, formulir, dan elemen yang disepakati.</p></div>
+          <div class="step"><div class="step-num">04 / LAUNCH</div><h3>Review & publikasi</h3><p>Halaman diuji di berbagai ukuran layar, direvisi sesuai ruang lingkup, lalu dipublikasikan.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-section" id="harga">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Investasi proyek</div>
+          <h2>Pilih paket sesuai kebutuhan bisnis.</h2>
+          <p>Harga transparan untuk membantu Anda menentukan titik awal. Kebutuhan khusus dapat dibicarakan melalui sesi konsultasi.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-name">Essential</div><p class="price-desc">Untuk bisnis yang membutuhkan kehadiran digital profesional.</p>
+            <div class="price">Rp1.500.000 <small>/ proyek</small></div><div class="price-note">Estimasi pengerjaan 5–7 hari kerja</div>
+            <div class="price-line"></div>
+            <ul><li>1 halaman landing page</li><li>Desain responsif mobile & desktop</li><li>Hingga 5 bagian konten</li><li>Tombol WhatsApp atau kontak</li><li>Formulir pertanyaan sederhana</li><li>2 putaran revisi</li></ul>
+            <a class="btn btn-outline" href="#kontak">Pilih Essential</a>
+          </article>
+          <article class="price-card featured">
+            <span class="popular">PALING DIPILIH</span>
+            <div class="price-name">Growth</div><p class="price-desc">Untuk promosi produk atau layanan dengan informasi lebih lengkap.</p>
+            <div class="price">Rp2.750.000 <small>/ proyek</small></div><div class="price-note">Estimasi pengerjaan 7–10 hari kerja</div>
+            <div class="price-line"></div>
+            <ul><li>1 halaman landing page strategis</li><li>Desain custom sesuai brand</li><li>Hingga 9 bagian konten</li><li>Struktur copywriting dasar</li><li>Integrasi WhatsApp & formulir</li><li>Dasar SEO on-page</li><li>3 putaran revisi</li><li>Panduan pengelolaan halaman</li></ul>
+            <a class="btn" href="#kontak">Pilih Growth</a>
+          </article>
+          <article class="price-card">
+            <div class="price-name">Premium</div><p class="price-desc">Untuk brand yang membutuhkan pengalaman digital lebih komprehensif.</p>
+            <div class="price">Rp4.500.000 <small>/ proyek</small></div><div class="price-note">Estimasi pengerjaan 10–14 hari kerja</div>
+            <div class="price-line"></div>
+            <ul><li>Landing page dengan desain premium</li><li>Hingga 12 bagian konten</li><li>Copywriting sesuai brief</li><li>Animasi dan interaksi ringan</li><li>Integrasi tools pihak ketiga</li><li>Optimasi performa dasar</li><li>4 putaran revisi</li><li>Pendampingan saat publikasi</li></ul>
+            <a class="btn btn-outline" href="#kontak">Pilih Premium</a>
+          </article>
+        </div>
+        <p class="pricing-foot">Harga belum termasuk domain, hosting berbayar, lisensi aset premium, dan biaya layanan pihak ketiga jika diperlukan.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Kolaborasi</div>
+          <h2>Komunikasi yang baik menghasilkan proses yang lebih nyaman.</h2>
+          <p>Kami percaya proyek digital yang baik dimulai dari pemahaman yang sama tentang tujuan dan kebutuhan bisnis.</p>
+        </div>
+        <div class="testimonial-grid">
+          <article class="quote-card"><div class="stars">★★★★★</div><blockquote>“Prosesnya terasa terarah dari awal. Struktur halaman dibahas terlebih dahulu, jadi kami paham alasan di balik setiap bagian yang ditampilkan.”</blockquote><div class="person"><div class="person-avatar">RA</div><div><strong>Rani A.</strong><span>Pemilik bisnis retail</span></div></div></article>
+          <article class="quote-card"><div class="stars">★★★★★</div><blockquote>“Tampilan akhirnya rapi dan nyaman dibuka lewat ponsel. Informasi layanan jadi lebih mudah dipahami oleh calon klien.”</blockquote><div class="person"><div class="person-avatar">DP</div><div><strong>Dimas P.</strong><span>Konsultan independen</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <div class="section-kicker">Pertanyaan umum</div>
+          <h2>Hal yang perlu Anda ketahui.</h2>
+          <p>Jika ada kebutuhan yang belum tercantum, sampaikan saat konsultasi. Kami akan membantu menentukan ruang lingkup yang paling sesuai.</p>
+        </div>
+        <div class="faq-list">
+          <details open><summary>Berapa lama proses pembuatan landing page?</summary><p>Waktu pengerjaan bergantung pada paket dan kelengkapan materi. Secara umum, proyek selesai dalam 5–14 hari kerja setelah brief dan materi utama diterima.</p></details>
+          <details><summary>Apakah saya perlu menyiapkan desain sendiri?</summary><p>Tidak. Kami menangani arahan visual dan desain berdasarkan karakter brand, tujuan halaman, serta referensi yang Anda sukai.</p></details>
+          <details><summary>Apakah landing page bisa dibuka melalui ponsel?</summary><p>Ya. Setiap halaman dirancang responsif agar konten dan elemen interaksi tetap nyaman digunakan di ponsel, tablet, maupun desktop.</p></details>
+          <details><summary>Apakah domain dan hosting sudah termasuk?</summary><p>Biaya domain dan hosting berbayar tidak termasuk dalam harga paket. Kami dapat membantu memberi rekomendasi dan panduan pembelian serta pengaturannya.</p></details>
+          <details><summary>Bagaimana jika saya belum memiliki materi konten?</summary><p>Kami dapat membantu menyusun struktur dan copywriting dasar sesuai paket. Informasi bisnis, detail produk, foto, dan data pendukung tetap perlu disediakan atau disetujui oleh Anda.</p></details>
+          <details><summary>Apakah tersedia layanan revisi?</summary><p>Ya. Setiap paket memiliki jumlah putaran revisi yang tercantum. Revisi dilakukan berdasarkan ruang lingkup dan arah desain yang telah disepakati saat awal proyek.</p></details>
+          <details><summary>Bagaimana cara memulai proyek?</summary><p>Isi formulir konsultasi di bawah. Ceritakan kebutuhan Anda, lalu kami akan menghubungi untuk mendiskusikan tujuan, ruang lingkup, jadwal, dan penawaran proyek.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="kontak">
+      <div class="container contact-grid">
+        <div>
+          <div class="section-kicker">Mari mulai</div>
+          <h2>Siap membuat bisnis Anda tampil lebih meyakinkan?</h2>
+          <p class="contact-copy">Ceritakan rencana Anda. Kami akan membantu menemukan pendekatan landing page yang sesuai dengan tujuan bisnis, karakter brand, dan anggaran Anda.</p>
+          <div class="contact-detail"><b>↗</b><span>Konsultasi awal tanpa biaya</span></div>
+          <div class="contact-detail"><b>◷</b><span>Senin–Jumat, 09.00–17.00 WIB</span></div>
+          <div class="contact-detail"><b>◎</b><span>Respons dalam 1 hari kerja</span></div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="field"><label for="name">NAMA LENGKAP</label><input id="name" name="name" type="text" placeholder="Nama Anda" required></div>
+            <div class="field"><label for="email">EMAIL</label><input id="email" name="email" type="email" placeholder="nama@email.com" required></div>
+          </div>
+          <div class="field"><label for="business">NAMA BISNIS / BRAND</label><input id="business" name="business" type="text" placeholder="Nama bisnis Anda"></div>
+          <div class="field"><label for="package">PAKET YANG DIMINATI</label><select id="package" name="package"><option value="Belum menentukan">Pilih paket</option><option>Essential</option><option>Growth</option><option>Premium</option><option>Konsultasi kebutuhan khusus</option></select></div>
+          <div class="field"><label for="message">CERITAKAN KEBUTUHAN ANDA</label><textarea id="message" name="message" placeholder="Apa yang ingin Anda promosikan? Apa tujuan utama landing page Anda?" required></textarea></div>
+          <button class="btn" type="submit">Kirim permintaan konsultasi <span>↗</span></button>
+          <p class="form-note" id="formNote">Formulir akan membuka aplikasi email Anda untuk mengirim detail konsultasi.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#beranda"><span class="brand-mark">R</span> ruanglaju<span style="color:var(--lime)">.</span></a>
+      <span>© <span id="year"></span> RuangLaju Studio. Dibuat untuk bisnis yang terus bergerak.</span>
+      <div class="footer-links"><a href="#layanan">Layanan</a><a href="#portofolio">Portofolio</a><a href="#kontak">Kontak</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const data = new FormData(this);
+      const subject = encodeURIComponent('Permintaan konsultasi landing page — ' + data.get('name'));
+      const body = encodeURIComponent(
+        'Nama: ' + data.get('name') + '\n' +
+        'Email: ' + data.get('email') + '\n' +
+        'Bisnis: ' + (data.get('business') || '-') + '\n' +
+        'Paket: ' + data.get('package') + '\n\n' +
+        'Kebutuhan:\n' + data.get('message')
+      );
+      // Ganti alamat email ini dengan alamat bisnis Anda.
+      window.location.href = 'mailto:halo@ruanglaju.id?subject=' + subject + '&body=' + body;
+      document.getElementById('formNote').textContent = 'Jika aplikasi email tidak terbuka, kirim pesan langsung ke halo@ruanglaju.id.';
+    });
+  </script>
+</body>
+</html>
