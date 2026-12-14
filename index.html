@@ -70,16 +70,11 @@ h2{font-size:var(--fs-h2);line-height:1.2;letter-spacing:-1px;color:var(--navy);
 
 .proj{background:#0f2552;color:#fff}
 .proj h2{color:#fff}.proj .kicker{color:#8fb9ff}.proj .head p{color:#bccbe6}
-.proj-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:980px;margin:auto}.proj-simple{height:100%;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:var(--ink);border-radius:24px;padding:40px 32px;box-shadow:0 30px 70px rgba(0,0,0,.35)}.proj-simple h3{font-size:26px;letter-spacing:-.5px;color:var(--navy);margin:14px 0 10px}.proj-simple p{font-size:var(--fs-sm);color:var(--muted);margin:0 0 24px}.proj-card{display:grid;grid-template-columns:1.1fr .9fr;max-width:980px;margin:auto;background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-.shot{display:block;background:#f3f6fb;border-right:1px solid var(--line)}
-.url{margin-left:8px;flex:1;max-width:260px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:11px;color:#7a88a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.frame{aspect-ratio:1/1;overflow:hidden;background:#dbe9ff}
-.frame img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
-.shot:hover .frame img{transform:scale(1.03)}
-.proj-info{padding:36px 32px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.proj-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:980px;margin:auto}
+.proj-simple{height:100%;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:var(--ink);border-radius:24px;padding:40px 32px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.proj-simple h3{font-size:26px;letter-spacing:-.5px;color:var(--navy);margin:14px 0 10px}
+.proj-simple p{font-size:var(--fs-sm);color:var(--muted);margin:0 0 24px}
 .badge{padding:5px 12px;border-radius:99px;background:#e7f0ff;color:#0a4fc4;font-size:12px;font-weight:700}
-.proj-info h3{font-size:26px;line-height:1.25;letter-spacing:-.5px;color:var(--navy);margin:14px 0 10px}
-.proj-info p{font-size:14px;color:var(--muted);margin:0 0 22px}
 
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;padding:0;margin:0;counter-reset:s}
 .step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 20px;counter-increment:s}
@@ -112,7 +107,10 @@ details p{font-size:var(--fs-sm);color:var(--muted);margin:12px 32px 0 0}
 .cta h2{color:#fff;max-width:680px;margin-inline:auto}
 .cta p{color:#dbe8ff;max-width:560px;margin:0 auto 30px;font-size:17px}
 footer{background:#0d2049;color:#b8c7e4;padding:48px 0 28px}
-.foot{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap}.foot-links{display:flex;gap:10px 24px;flex-wrap:wrap;font-size:14px;font-weight:600}.foot-links a:hover{color:#fff}.copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:13px}
+.foot{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap}
+.foot-links{display:flex;gap:10px 24px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.foot-links a:hover{color:#fff}
+.copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:13px}
 .foot .brand{color:#fff;font-size:19px}
 .foot .brand b{color:#8fb9ff}
 .foot p{margin:8px 0 0;font-size:14px;max-width:320px}
@@ -134,9 +132,8 @@ footer{background:#0d2049;color:#b8c7e4;padding:48px 0 28px}
  .container{width:calc(100% - 32px)}
  .hero{padding:48px 0 56px}.section{padding:64px 0}.head{margin-bottom:36px}.lead{font-size:16.5px}
  .grid3,.steps,.proj-list{grid-template-columns:1fr}
- .proj-card,.price-box{grid-template-columns:1fr}
- .shot{border-right:0;border-bottom:1px solid var(--line)}
- .proj-info,.price-l,.price-r{padding:28px 24px}
+ .price-box{grid-template-columns:1fr}
+ .price-l,.price-r{padding:28px 24px}
  .actions .btn{width:100%}
  .foot{flex-direction:column;align-items:flex-start}
 }
@@ -204,7 +201,7 @@ footer{background:#0d2049;color:#b8c7e4;padding:48px 0 28px}
    <div class="proj-simple">
     <span class="badge">Proyek nyata</span>
     <h3>Rasa Nusa</h3>
-    <p>Deskripsi singkat proyek kedua: jenis bisnis, fitur yang dibuat, dan hasilnya.</p>
+    <p>Website usaha kuliner. Menu, keunggulan, dan tombol pesan WhatsApp tersusun rapi dalam satu halaman yang nyaman dibuka di HP.</p>
     <a class="btn" href="https://landingbray.vercel.app/rasa.html" target="_blank" rel="noopener noreferrer">Kunjungi website</a>
    </div>
   </div>
@@ -260,10 +257,10 @@ footer{background:#0d2049;color:#b8c7e4;padding:48px 0 28px}
    </div>
    <div class="price-r">
     <h3>Yang bisa Anda dapatkan</h3>
-    <ul class="list"><li>Landing page satu halaman</li><li>Desain responsif untuk HP dan desktop</li><li>Profil dan informasi produk/jasa</li><li>Tombol kontak WhatsApp</li><li>Struktur konten yang jelas</li><li>Dasar SEO on-page</li><li>Revisi sesuai ketentuan paket</li></ul>
+    <ul class="list"><li>Landing page satu halaman</li><li>Desain responsif untuk HP dan desktop</li><li>Profil dan informasi produk/jasa</li><li>Tombol kontak WhatsApp</li><li>Struktur konten yang jelas</li><li>Dasar SEO on-page</li><li>Revisi 2x sampai sesuai kesepakatan</li></ul>
    </div>
   </div>
-  <p class="note">Harga akhir menyesuaikan kebutuhan, fitur, materi, dan kompleksitas. Domain, hosting, dan layanan pihak ketiga dapat dikenakan biaya terpisah.</p>
+  <p class="note">Harga akhir menyesuaikan kebutuhan, fitur, materi, dan kompleksitas. Pengerjaan dimulai setelah DP 50%, sisanya dilunasi setelah hasil disetujui. Domain, hosting, dan layanan pihak ketiga dapat dikenakan biaya terpisah.</p>
  </div>
 </section>
 
@@ -276,7 +273,7 @@ footer{background:#0d2049;color:#b8c7e4;padding:48px 0 28px}
    <details><summary>Apakah bisa dibuka lewat HP?</summary><p>Bisa. Halaman dibuat responsif sehingga menyesuaikan layar smartphone, tablet, dan komputer.</p></details>
    <details><summary>Apakah saya harus menyiapkan materi sendiri?</summary><p>Nama usaha, deskripsi produk, foto, logo, dan kontak akan sangat membantu. Jika belum lengkap, konsultasikan dulu agar kita tentukan kebutuhan materinya.</p></details>
    <details><summary>Apakah Rp300.000 sudah termasuk domain dan hosting?</summary><p>Belum tentu. Harga tersebut adalah harga awal jasa pembuatan. Domain, hosting, dan layanan pihak ketiga akan dibahas dan dikonfirmasi sebelum pengerjaan.</p></details>
-   <details><summary>Berapa lama proses pembuatannya?</summary><p>Tergantung kelengkapan materi, kompleksitas, dan fitur yang disepakati. Estimasi disampaikan saat konsultasi.</p></details>
+   <details><summary>Berapa lama proses pembuatannya?</summary><p>Umumnya 3-5 hari kerja setelah materi lengkap. Estimasi pastinya disampaikan saat konsultasi.</p></details>
    <details><summary>Bagaimana cara mulai memesan?</summary><p>Tekan tombol konsultasi gratis dan ceritakan kebutuhan Anda lewat WhatsApp. Tidak perlu langsung memesan; kita diskusikan dulu solusi yang paling sesuai.</p></details>
   </div>
  </div>
@@ -304,7 +301,7 @@ footer{background:#0d2049;color:#b8c7e4;padding:48px 0 28px}
  </div>
 </footer>
 
-<a class="wa" href="#" data-wa aria-label="Chat WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.3-.5.1-1.2.1-3.7-.9-3.2-1.3-5.2-4.5-5.4-4.7-.2-.2-1.300-1.700-1.300-3.200s.8-2.300 1.100-2.600c.3-.3.600-.4.800-.4h.6c.2 0 .5-.1.7.5l.9 2.200c.1.200.1.400 0 .600l-.4.600-.5.500c-.2.200-.3.400-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.7-.1l1-1.200c.2-.3.400-.2.700-.1l2 1c.3.100.5.200.6.300.1.200.1.800-.2 1.500Z"/></svg></a>
+<a class="wa" href="#" data-wa aria-label="Chat WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.3-.5.1-1.2.1-3.7-.9-3.2-1.3-5.2-4.5-5.4-4.7-.2-.2-1.3-1.7-1.3-3.200s.8-2.300 1.100-2.600c.3-.3.600-.4.800-.4h.6c.2 0 .5-.1.7.5l.9 2.200c.1.200.1.400 0 .600l-.4.600-.5.500c-.2.200-.3.400-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.7-.1l1-1.200c.2-.3.400-.2.700-.1l2 1c.3.100.5.200.6.300.1.200.1.800-.2 1.500Z"/></svg></a>
 
 <script>
 const WA_NUMBER="6285135306224"; // ganti dengan nomor WhatsApp bisnis (format 62..., tanpa + atau spasi)
